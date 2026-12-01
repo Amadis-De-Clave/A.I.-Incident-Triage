@@ -9,8 +9,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade libzstd1 \
+    && apt-get clean
+
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir setuptools==84.2.1 -r requirements.txt
 
 RUN addgroup --system app && adduser --system --ingroup app --home /app app
 COPY --chown=app:app app ./app
