@@ -2,15 +2,21 @@
 
 [![CI](https://github.com/Professional-JFR/A.I.-Incident-Triage/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Professional-JFR/A.I.-Incident-Triage/actions/workflows/ci.yml)
 
-**A production-aware incident-triage API built to make operational tradeoffs visible.** It validates and stores incoming incidents, predicts severity, identifies likely duplicates, and suggests a runbook. A deterministic provider is the default; an optional LLM adapter is validated, bounded by timeouts/retries, and falls back automatically.
+This project helps organize reports of technical problems. It checks and saves each
+report, estimates how serious it is, looks for similar reports, and suggests a
+guide for responding.
+
+It uses straightforward rules by default. An optional language model can provide
+suggestions instead; if it fails or gives an invalid answer, the rules are used.
+The code is available for people to explore; it is not presented as a public service.
 
 ## What it demonstrates
 
-- FastAPI service boundaries, Pydantic contracts, PostgreSQL migrations, Redis best-effort caching, and tuned connection pooling.
-- Provider abstraction with strict output validation, bounded LLM retries, fallback metrics, and offline-mockable tests.
-- Optional API-key authentication, request-size limits, security headers, process-local rate limiting, and database-enforced idempotency.
-- Correlated JSON logs, Prometheus metrics, an offline labeled-data evaluation harness, property-based and integration tests.
-- Docker Compose development, CI coverage gate, pip-audit, CodeQL, and Trivy image scanning.
+- Checks incoming data and stores results in PostgreSQL; Redis can speed up repeat reads.
+- Checks language-model responses and falls back to rules when needed.
+- Supports an optional API key, request-size limits, and limits on request frequency.
+- Uses request IDs, logs, metrics, and tests to help find and investigate problems.
+- Includes Docker setup and automated checks for code and dependencies.
 
 ## Architecture
 
@@ -29,7 +35,10 @@ flowchart LR
     Middleware --> Logs["JSON logs + request ID"]
 ```
 
-## Quickstart
+## Try it on your computer
+
+You need Docker and Docker Compose. This starts the service and its databases on
+your computer; the example credentials are for local testing only.
 
 ```bash
 git clone https://github.com/Professional-JFR/A.I.-Incident-Triage.git
@@ -68,17 +77,21 @@ OpenAPI docs are at `/docs`, `/redoc`, and `/openapi.json`. Input text is trimme
 
 Set `API_KEY_AUTH_ENABLED=true` and a strong `API_KEY` to require `X-API-Key`. Health, readiness, and metrics remain public unless `AUTH_PROTECT_PUBLIC_ENDPOINTS=true`. Optional in-process limiting is configured by `RATE_LIMIT_ENABLED`, `RATE_LIMIT_REQUESTS`, and `RATE_LIMIT_WINDOW_SECONDS`; it is per worker and is not a substitute for a shared gateway limiter.
 
-## Results & Metrics
+## Test results
 
-The checked-in, hand-labeled dataset is a small regression set, not a representative production benchmark. The reproducible harness reports measured sample count, severity/runbook accuracy, per-severity precision/recall, and mean classifier latency:
+The included test data contains eight reports labeled by hand. You can run the
+evaluation below to see how often the rules match those labels and how long they take:
 
 ```bash
 python -m app.evaluation
 ```
 
-On the checked-in dataset, the current run produced **8 samples**, **100% severity accuracy**, **100% runbook accuracy**, and **0.113 ms mean classifier latency**. Each severity has support of 2 and measured precision/recall of 1.0. These figures describe only the small hand-labeled regression set and one local harness run.
+In one local run, the rules matched all **8** severity and response-guide labels and
+took **0.113 ms on average** per report. Each severity had two examples. These results
+describe only that small set and that run.
 
-Accuracy reflects only this dataset and must not be interpreted as real-world model performance. The measured latency excludes database/network I/O and the optional LLM provider.
+They do not show how well the system would perform in the real world. The timing does
+not include database or network time, or the optional language model.
 
 Prometheus metrics are available at `/metrics`, including `triage_provider_fallbacks_total{provider}` for model-to-rules fallbacks, triage decisions by severity, duplicate detections, cache outcomes, HTTP latency, database latency, and validation errors.
 
