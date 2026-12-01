@@ -51,6 +51,9 @@ curl -X POST http://localhost:8000/incidents/triage \
 
 The sample credentials in `.env.example` are for local development only. Change them before deployment. To run the Python API on the host, install with `make install`, start dependencies with `docker compose up -d postgres redis`, then run `POSTGRES_HOST=localhost REDIS_URL=redis://localhost:6379/0 alembic upgrade head` and `POSTGRES_HOST=localhost REDIS_URL=redis://localhost:6379/0 make run`.
 
+For a portable deployment using managed PostgreSQL and Redis, see
+[DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## API
 
 | Method and path | Behavior |

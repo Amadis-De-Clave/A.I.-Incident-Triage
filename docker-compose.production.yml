@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "${DATABASE_URL:?Set DATABASE_URL to a managed PostgreSQL URL}"
+      REDIS_URL: "${REDIS_URL:?Set REDIS_URL to a managed Redis URL}"
+      API_KEY_AUTH_ENABLED: "true"
+      API_KEY: "${API_KEY:?Set a strong API_KEY}"
+      AUTH_PROTECT_PUBLIC_ENDPOINTS: "false"
+      RATE_LIMIT_ENABLED: "true"
+      RATE_LIMIT_REQUESTS: "${RATE_LIMIT_REQUESTS:-60}"
+      RATE_LIMIT_WINDOW_SECONDS: "${RATE_LIMIT_WINDOW_SECONDS:-60}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
