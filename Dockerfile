@@ -2,7 +2,7 @@ FROM python:3.11-slim
 
 LABEL org.opencontainers.image.title="A.I. Incident Triage" \
       org.opencontainers.image.description="FastAPI backend for AI-assisted incident triage" \
-      org.opencontainers.image.source="https://github.com/Professional-JFR/A.I.-Incident-Triage"
+      org.opencontainers.image.source="https://github.com/Amadis-De-Clave/A.I.-Incident-Triage"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
