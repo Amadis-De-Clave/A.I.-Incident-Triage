@@ -1,6 +1,6 @@
 # A.I. Incident Triage
 
-[![CI](https://github.com/Professional-JFR/A.I.-Incident-Triage/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Professional-JFR/A.I.-Incident-Triage/actions/workflows/ci.yml)
+[![CI](https://github.com/Amadis-De-Clave/A.I.-Incident-Triage/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Amadis-De-Clave/A.I.-Incident-Triage/actions/workflows/ci.yml)
 
 This project helps organize reports of technical problems. It checks and saves each
 report, estimates how serious it is, looks for similar reports, and suggests a
@@ -41,7 +41,7 @@ You need Docker and Docker Compose. This starts the service and its databases on
 your computer; the example credentials are for local testing only.
 
 ```bash
-git clone https://github.com/Professional-JFR/A.I.-Incident-Triage.git
+git clone https://github.com/Amadis-De-Clave/A.I.-Incident-Triage.git
 cd A.I.-Incident-Triage
 cp .env.example .env
 docker compose up --build -d
